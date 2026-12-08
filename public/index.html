@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PC Builder — Конфігуратор ПК</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="catalog.css">
+    <!--initial-->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@remix-run/router@1.23.4/dist/router.umd.min.js"></script>
+    <script src="https://unpkg.com/react-router@6.30.6/dist/umd/react-router.production.min.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.30.6/dist/umd/react-router-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.2/babel.min.js"></script>
+    <script src="shared.js"></script>
+</head>
+<body>
+    <div id="root"><!--ssr--></div>
+    <script type="text/babel" src="ui.js"></script>
+    <script type="text/babel" src="drawer.js"></script>
+    <script type="text/babel" src="pages.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>

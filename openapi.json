@@ -1,0 +1,242 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PC Builder API",
+    "version": "1.0.0",
+    "description": "REST API конфігуратора ПК. Авторизація працює через підписаний cookie `user`, який ставиться після входу або реєстрації."
+  },
+  "servers": [{ "url": "/" }],
+  "tags": [
+    { "name": "Auth", "description": "Реєстрація та авторизація" },
+    { "name": "Parts", "description": "Комплектуючі" },
+    { "name": "Builds", "description": "Збережені збірки користувача" }
+  ],
+  "paths": {
+    "/api/session": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "Поточна тема та користувач",
+        "responses": {
+          "200": {
+            "description": "Стан сесії",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } }
+          }
+        }
+      }
+    },
+    "/api/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Реєстрація нового користувача",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Credentials" } } }
+        },
+        "responses": {
+          "201": { "description": "Акаунт створено, користувача авторизовано" },
+          "400": { "description": "Некоректний логін або пароль", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "409": { "description": "Логін зайнятий", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
+    "/api/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Вхід в акаунт",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Credentials" } } }
+        },
+        "responses": {
+          "200": { "description": "Успішний вхід" },
+          "401": { "description": "Невірний логін або пароль", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Вихід з акаунта",
+        "responses": { "200": { "description": "Cookie видалено" } }
+      }
+    },
+    "/api/account": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "Дані особистого кабінету",
+        "responses": {
+          "200": { "description": "Статистика користувача", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Account" } } } },
+          "401": { "description": "Потрібна авторизація" }
+        }
+      }
+    },
+    "/api/parts": {
+      "get": {
+        "tags": ["Parts"],
+        "summary": "Список усіх комплектуючих",
+        "responses": {
+          "200": {
+            "description": "Масив деталей",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Part" } } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Parts"],
+        "summary": "Додати деталь (лише адміністратор)",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PartInput" } } }
+        },
+        "responses": {
+          "201": { "description": "Деталь додано" },
+          "400": { "description": "Некоректні дані" },
+          "401": { "description": "Потрібна авторизація" },
+          "403": { "description": "Недостатньо прав" }
+        }
+      }
+    },
+    "/api/parts/{id}": {
+      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+      "put": {
+        "tags": ["Parts"],
+        "summary": "Змінити деталь (лише адміністратор)",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PartInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Деталь оновлено" },
+          "400": { "description": "Некоректні дані" },
+          "403": { "description": "Недостатньо прав" },
+          "404": { "description": "Деталь не знайдено" }
+        }
+      },
+      "delete": {
+        "tags": ["Parts"],
+        "summary": "Видалити деталь (лише адміністратор)",
+        "responses": {
+          "200": { "description": "Деталь видалено" },
+          "403": { "description": "Недостатньо прав" },
+          "404": { "description": "Деталь не знайдено" }
+        }
+      }
+    },
+    "/api/builds": {
+      "get": {
+        "tags": ["Builds"],
+        "summary": "Збірки поточного користувача (нові першими)",
+        "parameters": [{ "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1 }, "description": "Максимальна кількість збірок" }],
+        "responses": {
+          "200": {
+            "description": "Масив збірок",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Build" } } } }
+          },
+          "401": { "description": "Потрібна авторизація" }
+        }
+      },
+      "post": {
+        "tags": ["Builds"],
+        "summary": "Зберегти нову збірку",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["parts"],
+                "properties": {
+                  "parts": { "type": "array", "items": { "$ref": "#/components/schemas/Part" } },
+                  "total_price": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Збірку збережено" },
+          "400": { "description": "Збірка порожня" },
+          "401": { "description": "Потрібна авторизація" }
+        }
+      }
+    },
+    "/api/builds/{id}": {
+      "delete": {
+        "tags": ["Builds"],
+        "summary": "Видалити свою збірку",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": { "description": "Збірку видалено" },
+          "401": { "description": "Потрібна авторизація" },
+          "403": { "description": "Це не ваша збірка" },
+          "404": { "description": "Збірку не знайдено" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "error" },
+          "message": { "type": "string" }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "theme": { "type": "string", "enum": ["day-mode", "dark-night"] },
+          "username": { "type": "string" },
+          "role": { "type": "string", "enum": ["user", "admin"] }
+        }
+      },
+      "Credentials": {
+        "type": "object",
+        "required": ["username", "password"],
+        "properties": {
+          "username": { "type": "string", "example": "ivan_2025" },
+          "password": { "type": "string", "example": "secret123" },
+          "remember": { "type": "boolean" }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "username": { "type": "string" },
+          "role": { "type": "string" },
+          "buildsCount": { "type": "integer" },
+          "totalPrice": { "type": "number" },
+          "lastBuildDate": { "type": "string", "nullable": true }
+        }
+      },
+      "PartInput": {
+        "type": "object",
+        "required": ["type", "name", "watts", "price"],
+        "properties": {
+          "type": { "type": "string", "enum": ["Материнська плата", "Процесор", "ОЗП", "Відеокарта", "Блок живлення"] },
+          "name": { "type": "string" },
+          "socket": { "type": "string", "description": "Обов'язковий для материнських плат і процесорів" },
+          "watts": { "type": "number" },
+          "price": { "type": "number" }
+        }
+      },
+      "Part": {
+        "allOf": [
+          { "$ref": "#/components/schemas/PartInput" },
+          { "type": "object", "properties": { "id": { "type": "integer" } } }
+        ]
+      },
+      "Build": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "author": { "type": "string" },
+          "date": { "type": "string", "example": "2026-12-05 10:30" },
+          "parts": { "type": "array", "items": { "$ref": "#/components/schemas/Part" } },
+          "total_price": { "type": "number" }
+        }
+      }
+    }
+  }
+}

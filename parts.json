@@ -1,0 +1,32 @@
+[
+  { "id": 1, "type": "Материнська плата", "name": "ASUS TUF GAMING B550-PLUS", "socket": "AM4", "watts": 35, "price": 6100 },
+  { "id": 2, "type": "Материнська плата", "name": "MSI PRO B760M-P DDR4", "socket": "LGA1700", "watts": 40, "price": 5300 },
+
+  { "id": 3, "type": "Процесор", "name": "Intel Core i3-12100F", "socket": "LGA1700", "watts": 58, "price": 5350 },
+  { "id": 4, "type": "Процесор", "name": "Intel Core i5-12400F", "socket": "LGA1700", "watts": 65, "price": 7500 },
+  { "id": 5, "type": "Процесор", "name": "Intel Core i5-13400F", "socket": "LGA1700", "watts": 65, "price": 7999 },
+  { "id": 6, "type": "Процесор", "name": "Intel Core i5-14600KF", "socket": "LGA1700", "watts": 125, "price": 12000 },
+  { "id": 7, "type": "Процесор", "name": "Intel Core i7-14700KF", "socket": "LGA1700", "watts": 150, "price": 20000 },
+
+  { "id": 8, "type": "Процесор", "name": "AMD Ryzen 5 3600", "socket": "AM4", "watts": 65, "price": 3800 },
+  { "id": 9, "type": "Процесор", "name": "AMD Ryzen 5 5500", "socket": "AM4", "watts": 65, "price": 4600 },
+  { "id": 10, "type": "Процесор", "name": "AMD Ryzen 5 5600", "socket": "AM4", "watts": 65, "price": 7000 },
+  { "id": 11, "type": "Процесор", "name": "AMD Ryzen 7 5700X", "socket": "AM4", "watts": 65, "price": 7900 },
+  { "id": 12, "type": "Процесор", "name": "AMD Ryzen 7 5700X3D", "socket": "AM4", "watts": 105, "price": 13000 },
+
+  { "id": 13, "type": "Відеокарта", "name": "AMD Radeon RX 6600 8GB", "watts": 132, "price": 20000 },
+  { "id": 14, "type": "Відеокарта", "name": "NVIDIA GeForce RTX 3060 12GB", "watts": 170, "price": 25000 },
+  { "id": 15, "type": "Відеокарта", "name": "NVIDIA GeForce RTX 4060 8GB", "watts": 115, "price": 23000 },
+  { "id": 16, "type": "Відеокарта", "name": "NVIDIA GeForce RTX 4060 Ti 8GB", "watts": 160, "price": 29000 },
+  { "id": 17, "type": "Відеокарта", "name": "NVIDIA GeForce RTX 4070 SUPER 12GB", "watts": 220, "price": 45000 },
+
+  { "id": 18, "type": "ОЗП", "name": "G.Skill Aegis 16GB (2x8GB) DDR4 3200MHz", "watts": 8, "price": 6900 },
+  { "id": 19, "type": "ОЗП", "name": "Kingston FURY Beast 16GB (2x8GB) DDR4 3200MHz", "watts": 8, "price": 9999 },
+  { "id": 20, "type": "ОЗП", "name": "Kingston FURY Beast 32GB (2x16GB) DDR4 3200MHz", "watts": 12, "price": 15000 },
+  { "id": 21, "type": "ОЗП", "name": "Corsair Vengeance LPX 32GB (2x16GB) DDR4 3600MHz", "watts": 12, "price": 14000 },
+
+  { "id": 22, "type": "Блок живлення", "name": "be quiet! System Power 10 550W", "watts": 550, "price": 3000 },
+  { "id": 23, "type": "Блок живлення", "name": "MSI MAG A650BN 650W", "watts": 650, "price": 3000 },
+  { "id": 24, "type": "Блок живлення", "name": "Chieftec Proton 750W", "watts": 750, "price": 4500 },
+  { "id": 25, "type": "Блок живлення", "name": "ASUS TUF Gaming 850W Gold", "watts": 850, "price": 6599 }
+]
